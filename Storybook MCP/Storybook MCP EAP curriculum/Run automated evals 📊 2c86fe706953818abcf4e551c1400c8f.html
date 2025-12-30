@@ -1,0 +1,748 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Run automated evals 📊</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2c86fe70-6953-818a-bcf4-e551c1400c8f" class="page sans"><header><div class="page-header-icon undefined"><span class="icon">4️⃣</span></div><h1 class="page-title" dir="auto">Run automated evals 📊</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8178-854e-c0faceadfbfb" class="">Now it’s time to get rigorous &amp; measure the effectiveness of your MCP server.</p></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-81b6-8768-ff8f90c5d350" class="">Storybook’s MCP evaluation framework automates what you just did back in <a href="Set%20up%20your%20MCP%20server%20%F0%9F%9B%A0%EF%B8%8F%202c86fe7069538155b85ad360cf76c184.html"><span class="icon">2️⃣</span>Set up your MCP server 🛠️</a> where you ran a UI generation prompt against an existing design system. It allows you to quickly run, measure, and archive the speed, cost, and quality of results.</p></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8107-b69e-e5b2c980740e" class="">Evals are important because LLMs are complex/opaque, non-deterministic, and diverse:</p></div><div style="display:contents" dir="auto"><ul id="2c86fe70-6953-81fa-8c08-d27f5327b831" class="bulleted-list"><li style="list-style-type:disc"><strong>Complex/opaque. </strong>When you see a problem in the output, you might fix your prompt or context to fix the problem, but because the underlying system is a complex black box, it is easy to inadvertently trigger other problems in the process. The best way to gain confidence is to run your system against a suite of tests to get a holistic picture.</li></ul></div><div style="display:contents" dir="auto"><ul id="2c86fe70-6953-8113-b712-e93b26799db3" class="bulleted-list"><li style="list-style-type:disc"><strong>Non-deterministic.</strong> Two different runs on the same agent with the same prompt/context can produce wildly different results. The best way to gain confidence is to look at the results over multiple runs.</li></ul></div><div style="display:contents" dir="auto"><ul id="2c86fe70-6953-8174-9e5a-c4307007ae14" class="bulleted-list"><li style="list-style-type:disc"><strong>Diverse.</strong> Even if you manage to get high confidence by running an eval against a specific agent/model, if your users choose a different agent/model, they might have a very different experience. The best way to gain confidence is to evaluate multiple agents/models.</li></ul></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-819a-913c-f00de7ad6d5f" class="">You can do this all by hand, of course, but if you want to solve this properly, you need a systematic and automatic way to look at your design system.</p></div><div style="display:contents" dir="auto"><h1 id="2c86fe70-6953-8170-8a65-d8a5c4cb2747" class="">What’s our eval framework?</h1></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8131-a47f-fa7811e29db4" class="">Thoughtworks <a href="https://www.thoughtworks.com/en-us/insights/decoder/a/ai-evals">defines an eval</a> as follows:</p></div><div style="display:contents" dir="auto"><blockquote id="2c86fe70-6953-81d4-b911-f0019215ef27" class=""><em>AI evaluations — or evals — involve systematically assessing an LLM&#x27;s accuracy and reliability against predefined metrics and business objectives. This ensures AI models deliver on their intended purpose while also minimizing risks and ensuring alignment with an organization’s wider objectives.</em></blockquote></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8106-b911-c8357b3ab21c" class="">Evals can come in lots of different shapes and sizes. </p></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-81df-ba84-c176c86d0f99" class="">In Storybook’s case we’ve created a script that:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2c86fe70-6953-81b3-94b8-fd808d2625de" class="numbered-list" start="1"><li>Creates a new Vite React project &amp; installs a design system into the project.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2c86fe70-6953-8118-bf72-dd4ce69279e2" class="numbered-list" start="2"><li>Sets up context for an agent, such as running a Storybook MCP server, connecting to a custom MCP server, or setting up a system prompt.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2c86fe70-6953-8166-927c-f06494206d92" class="numbered-list" start="3"><li>Runs a prompt in the project, such as “create a flight booking UI” that we did before.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2c86fe70-6953-8196-9894-d4be02b1a3b6" class="numbered-list" start="4"><li>Runs a set of tests against the generated UI, such as linting, typechecking, and various interaction tests.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2c86fe70-6953-8158-8445-f1875342fce8" class="numbered-list" start="5"><li>Summarizes speed/cost/quality results of all of the above.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2c86fe70-6953-81a6-b3ae-cb90cf1866b3" class="numbered-list" start="6"><li>Uploads the results (optionally) to a shared database.</li></ol></div><div style="display:contents" dir="auto"><h1 id="2c86fe70-6953-81ba-9417-f776704910bb" class="">Run an existing eval</h1></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-81f4-bf8a-f6bc9c8fc487" class="">The best way to learn about the eval framework is to run one yourself.</p></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-81f2-9c47-da978e62aea1" class="">First check out the <a href="https://github.com/storybookjs/mcp">Storybook MCP repo</a> where our eval lives:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2c86fe70-6953-812a-aee6-fc20158defc8" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">$ git clone git@github.com:storybookjs/mcp.git
+$ cd mcp/eval</code></pre></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8130-ba2f-f73a8e4f85e7" class="">We require a recent version of Node 24 to run the eval tool:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2c86fe70-6953-813a-9cb2-e2c788d41c3d" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">$ node -v
+v24.11.0
+
+$ node eval.ts
+┌  🧪 Storybook MCP Eval</code></pre></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8196-8544-e3b172913d54" class="">It will first prompt you which eval to run. An eval is a specific prompt (e.g. “flight booking”) reusing components from a specific design system (e.g. “radix UI”). You can add your own evals in the next step:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2c86fe70-6953-8165-a289-e9a0b7dc1be3" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">◇  Which eval do you want to run?
+│  120-flight-booking-radix</code></pre></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8105-a358-dc9a10c4a145" class="">It will then prompt you to select which agent to use. We currently only support Claude code. If you would to eval against another agent, please reach out to us:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2c86fe70-6953-81b5-a077-f2307658dae6" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">◇  Which coding agents do you want to use?
+│  Claude Code CLI</code></pre></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-81c9-9f88-f9a638d59b2d" class="">Next, we ask you to provide the agent context to evaluate. Typical options include:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2c86fe70-6953-81e5-adc6-ec136c72fa00" class="numbered-list" start="1"><li>The Storybook MCP server</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2c86fe70-6953-8126-b246-ce0ac8954cee" class="numbered-list" start="2"><li>Another MCP server, such as a custom MCP server for your design system</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2c86fe70-6953-8177-b476-f5748568236e" class="numbered-list" start="3"><li>A system prompt that instructs the agent to look in node_modules or to scan a website for documentation</li></ol></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2c86fe70-6953-81c5-a9bf-c318f966ac8a" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">◇  Which additional context should the agent have?
+│  Storybook MCP server
+│
+◇  Which components manifest should be used for the Storybook MCP?
+│  components.json</code></pre></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-81a1-9649-c5126ff0c701" class="">Finally, we prompt you to upload the results. As part of the program, we have provided you with a unique id, which is associated with your project. If you provide that id here, it will share the results (cost, speed, quality) in a Google Sheet, and will upload the resulting Storybook (learn more below) to Chromatic. The results will always be available locally on your machine as well. We recommend not uploading while you’re debugging your eval, and then uploading every run afterwards.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2c86fe70-6953-8135-b2cf-ddd43c9b6e66" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">◇  Enter an Upload ID to upload results to Google Sheet (leave blank to skip):
+│  experiment-batch-1</code></pre></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8133-93ed-e70d21329960" class="">After you’ve filled this out, we provide the CLI command to re-run. </p></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8133-b19a-ca57274bc112" class="">Runs are non-deterministic: speed/cost/quality can vary greatly between runs even with the same parameters. For that reason, it’s useful to run an eval 3-4x in parallel.</p></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-81b6-a4bc-f29c0995460d" class="">This command makes it easy to do that in a second terminal:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2c86fe70-6953-81b0-bdd8-c2a449646919" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">│  To re-run this experiment, call:
+│  node eval.ts --agent claude-code --description &quot;radix mcp&quot; --context components.json --upload-id experiment-batch-1 120-flight-booking-radix</code></pre></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8184-a306-c3666eaef4c1" class="">At this point the experiment will actually run. It will:</p></div><div style="display:contents" dir="auto"><ul id="2c86fe70-6953-81a3-b00c-d7ccb6df1a61" class="bulleted-list"><li style="list-style-type:disc">Create a new React Vite project</li></ul></div><div style="display:contents" dir="auto"><ul id="2c86fe70-6953-8164-a9a4-ff181158d212" class="bulleted-list"><li style="list-style-type:disc">Call various hooks associated with the eval (more on this later)</li></ul></div><div style="display:contents" dir="auto"><ul id="2c86fe70-6953-8122-885b-d57c7b866dad" class="bulleted-list"><li style="list-style-type:disc">Call the agent with the given context</li></ul></div><div style="display:contents" dir="auto"><ul id="2c86fe70-6953-81aa-b9c1-d594c8c32ce2" class="bulleted-list"><li style="list-style-type:disc">Evaluate the results: build, type check, linting, interaction/accessibility tests.</li></ul></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8135-ba47-cb774a4c870a" class="">When the experiment finishes, it summarizes the results:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2c86fe70-6953-8132-94c8-e3e80198ed52" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">●  Summary:
+│
+│  🏗️  Build: ✅
+│
+│  🔍 Type Check: ❌ 1 errors
+│
+│  ✨ Lint: ✅
+│
+│  🧪 Tests: ✅
+│
+│  🦾 Accessibility: ⚠️  5 violations
+│
+│  ⏱️  Duration: 109s (API: 111s)
+│
+│  💰 Cost: $0.3843
+│
+│  🔄 Turns: 30</code></pre></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-81d2-92f7-e76f629a883b" class="">In this case, since we opted in to sharing results, the experimental results are available as a hosted Storybook on Chromatic. The experiment’s Storybook is the best way to understand the run in detail, which we’ll get to below.</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2c86fe70-6953-815f-bf21-ce4e480c00dd" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">◇  Saving and uploading results
+◆  Upload complete!
+│
+│  🔍 View results at:
+│  https://6916512dc7d0d3267c8cc898-dnmqtfmxbj.chromatic.com/</code></pre></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-810b-afd9-cea54d94d803" class="">Finally, you can also run the Storybook locally in <code>dev</code> mode, which should show the same contents as the built Storybook, but allows you to experiment with the output in more ways since you have all the generated source locally:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2c86fe70-6953-8148-899c-ef896e2805f5" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">■  Would you like to start the experiment&#x27;s Storybook?
+│  No</code></pre></div><div style="display:contents" dir="auto"><h1 id="2c86fe70-6953-811f-9ea7-e73b1d7bf460" class="">Inspecting the results</h1></div><div style="display:contents" dir="ltr"><figure id="2c86fe70-6953-814a-bafb-f18ffc1aeb63"><div class="source"><a href="Run%20automated%20evals%20%F0%9F%93%8A/GMT20251125-170610_Clip_Dominic_Nguyens_Clip_11_25_2025.mp4">attachment:a31d8edb-059a-4a50-aee5-ef234dd2e739:GMT20251125-170610_Clip_Dominic_Nguyens_Clip_11_25_2025.mp4</a></div></figure></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8146-b566-d6a4e6073ca2" class="">The experiment’s Storybook contains the entire generated UI that you can interact with, interaction/a11y tests that you can debug.</p></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8180-a9e8-d444ee38f116" class="">The summary mirrors what was displayed above on the CLI:</p></div><div style="display:contents" dir="ltr"><figure id="2c86fe70-6953-812d-b5b1-e69447917ab4" class="image"><a href="Run%20automated%20evals%20%F0%9F%93%8A/image.png"><img style="width:365px" src="Run%20automated%20evals%20%F0%9F%93%8A/image.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8185-823c-e880c1715e3f" class="">The conversation is a detailed log of the agent run. Each “turn” takes a number of tokens, and a certain amount of time. This helps understand exactly what happened.</p></div><div style="display:contents" dir="ltr"><figure id="2c86fe70-6953-8168-9f4e-d12089284583" class="image"><a href="Run%20automated%20evals%20%F0%9F%93%8A/CleanShot_2025-11-15_at_20.35.412x.png"><img style="width:365px" src="Run%20automated%20evals%20%F0%9F%93%8A/CleanShot_2025-11-15_at_20.35.412x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-81fd-8551-ec9ed55971b0" class="">The values are color-coded, so it’s easy to spot which turns are taking the most tokens and time:</p></div><div style="display:contents" dir="ltr"><figure id="2c86fe70-6953-8140-aa66-efa796e3885d" class="image"><a href="Run%20automated%20evals%20%F0%9F%93%8A/image%201.png"><img style="width:709.9739379882812px" src="Run%20automated%20evals%20%F0%9F%93%8A/image%201.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-812b-bcf9-da52906a5ff7" class="">The turns are also expandable for detailed debugging:</p></div><div style="display:contents" dir="ltr"><figure id="2c86fe70-6953-813b-9888-efe222d46605" class="image"><a href="Run%20automated%20evals%20%F0%9F%93%8A/image%202.png"><img style="width:709.98046875px" src="Run%20automated%20evals%20%F0%9F%93%8A/image%202.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8116-a6a0-dee8a06d75a1" class="">Type checking &amp; linting captures any errors:</p></div><div style="display:contents" dir="ltr"><figure id="2c86fe70-6953-8145-b8d5-eb069d48efa2" class="image"><a href="Run%20automated%20evals%20%F0%9F%93%8A/image%203.png"><img style="width:365px" src="Run%20automated%20evals%20%F0%9F%93%8A/image%203.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-81c4-ac7f-c743028cfe0a" class="">And finally, the stories show the generated output in all its details. For example in the Submitted story, we run a full interaction test against the generated UI and verify that we can select departure &amp; return flights and successfully submit the form:</p></div><div style="display:contents" dir="ltr"><figure id="2c86fe70-6953-81c5-b28e-d3be2738f270" class="image"><a href="Run%20automated%20evals%20%F0%9F%93%8A/image%204.png"><img style="width:365px" src="Run%20automated%20evals%20%F0%9F%93%8A/image%204.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-819d-b6b7-c55d1edd25af" class="">Storybook’s evals are great because they provide a complete record of the session that led to a set of results AND a playground to inspect the output in detail. These are all static files that are easily archived so you at any point you can go back at any point and get a clear picture of what happened without any extra work.</p></div><div style="display:contents" dir="auto"><h1 id="2c86fe70-6953-81ef-b706-e9df9b5a0c7e" class="">Interpreting the results</h1></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-818f-b4cb-cf0e1d732eff" class="">But how should we interpret these results? That’s the question we need everyone’s help to answer.</p></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8162-bdae-de1cffcd1d95" class="">Every project is different, evals help you fine tune the balance of quality, cost, and speed for your project. To start with, let’s inspect several Radix-UI runs that have been uploaded to our DB:</p></div><div style="display:contents" dir="ltr"><figure id="2c86fe70-6953-811e-ad99-e5067d245645" class="image"><a href="Run%20automated%20evals%20%F0%9F%93%8A/image%205.png"><img style="width:365px" src="Run%20automated%20evals%20%F0%9F%93%8A/image%205.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-81bf-b92e-c85583d48def" class="">In each run above, we tweaked the prompt or stories file to improve quality. The “best quality” run was the third run because it had 100% passing tests and the fewest a11y violations. But it also cost $.05 more and took 50s longer to complete. <div class="indented"><div style="display:contents" dir="auto"><ul id="2c86fe70-6953-819e-aa5f-f4499fa7aafc" class="bulleted-list"><li style="list-style-type:disc">If you value correctness: the third run’s combination of prompt and stories is ideal</li></ul></div><div style="display:contents" dir="auto"><ul id="2c86fe70-6953-8136-8c59-d76fecaa0e9f" class="bulleted-list"><li style="list-style-type:disc">If you value speed &amp; cost: the fourth run is 33% faster, 15% cheaper, +3 a11y violations</li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8141-81d4-d70b69ad6244" class="">By running these evaluations across multiple design systems, multiple agents, and multiple conditions, we hope to gain insight into the key determinants of how to get results that are high quality, fast, and cheap.</p></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-81a3-bf0b-e6277cc1f83d" class="">We will explore this further in <a href="Optimize%20your%20MCP%20%F0%9F%93%88%202c86fe7069538128b48ed8537f4780df.html"><span class="icon">6️⃣</span>Optimize your MCP 📈</a>.</p></div><div style="display:contents" dir="auto"><p id="2c86fe70-6953-8121-a552-c3234c2175f3" class="">
+</p></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="2c86fe70-6953-81fd-b64d-ef3d6fd8c148"><div style="font-size:1.5em"><span class="icon">👉</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="2c86fe70-6953-812c-a161-e8bceb36695f" class=""><strong>NEXT:</strong> <a href="Create%20your%20own%20eval%20%F0%9F%91%B7%202c86fe706953819db62ff82250e48949.html"><span class="icon">5️⃣</span>Create your own eval 👷</a>  </p></div></div></figure></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
