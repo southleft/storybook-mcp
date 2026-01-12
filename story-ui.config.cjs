@@ -23,5 +23,8 @@ module.exports = {
   "mcpPort": 4001,
   // Storybook MCP integration - fetch context from running Storybook instance
   "storybookMcpUrl": "http://localhost:6006",
-  "storybookMcpTimeout": 5000
-};
+  "storybookMcpTimeout": 5000,
+  // Story UI version tracking (auto-generated)
+  _storyUIVersion: '4.10.0',
+  _lastUpdated: '2026-01-12T23:19:00.930Z',
+};;

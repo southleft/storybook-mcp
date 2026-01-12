@@ -413,62 +413,65 @@ function saveProviderPrefs(provider: string, model: string): void {
   }
 }
 
-async function testMCPConnection(): Promise<{ connected: boolean; error?: string }> {
-  try {
-    const response = await fetch(PROVIDERS_API, { method: 'GET' });
-    if (response.ok) return { connected: true };
-    return { connected: false, error: `Server returned ${response.status}` };
-  } catch (e) {
-    return { connected: false, error: 'Cannot connect to MCP server' };
-  }
-}
+// Storage key for Storybook MCP preference
+const STORYBOOK_MCP_PREF_KEY = 'story-ui-use-storybook-mcp';
 
 /**
  * Detect if Storybook MCP addon is available.
  * Checks for the MCP endpoint that @storybook/addon-mcp exposes.
+ * The addon returns SSE (Server-Sent Events) responses, not JSON.
  */
 async function detectStorybookMcp(): Promise<boolean> {
   try {
     // Try to detect Storybook MCP on the same origin (works when running in Storybook)
     const storybookOrigin = typeof window !== 'undefined' ? window.location.origin : '';
     const mcpEndpoint = `${storybookOrigin}/mcp`;
-    
+
     const response = await fetch(mcpEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ jsonrpc: '2.0', method: 'tools/list', id: 1 }),
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/list',
+        params: {}
+      })
     });
-    
-    if (response.ok) {
-      const text = await response.text();
-      // MCP endpoint returns SSE format: "event: message\ndata: {...}"
-      // Parse the data line to get JSON
-      const lines = text.split('\n');
-      for (const line of lines) {
-        if (line.startsWith('data: ')) {
-          try {
-            const data = JSON.parse(line.slice(6));
-            // Check if it's a valid MCP response with tools
-            if (data.result?.tools && Array.isArray(data.result.tools)) {
-              console.log('[Story UI] Storybook MCP detected with', data.result.tools.length, 'tools');
-              return true;
-            }
-          } catch {
-            // JSON parse failed, continue
-          }
-        }
-      }
+
+    if (!response.ok) return false;
+
+    // Storybook MCP addon returns SSE (Server-Sent Events) responses
+    // Check content-type or read a small portion to verify it's SSE format
+    const contentType = response.headers.get('content-type') || '';
+    if (contentType.includes('text/event-stream')) {
+      console.log('[StoryUI] Storybook MCP addon detected (SSE endpoint)');
+      return true;
     }
+
+    // Also check by reading a portion of the response
+    const text = await response.text();
+    if (text.startsWith('event:') || text.startsWith('data:')) {
+      console.log('[StoryUI] Storybook MCP addon detected (SSE response)');
+      return true;
+    }
+
+    // Try parsing as JSON as fallback (some implementations may return JSON)
+    try {
+      const data = JSON.parse(text);
+      if (data && data.result && Array.isArray(data.result.tools)) {
+        console.log('[StoryUI] Storybook MCP addon detected (JSON response)');
+        return true;
+      }
+    } catch {
+      // Not JSON, but might still be valid SSE that we missed
+    }
+
     return false;
   } catch (e) {
-    // MCP not available or error
-    console.log('[Story UI] Storybook MCP detection failed:', e);
+    // Not available - this is normal if addon-mcp isn't installed
     return false;
   }
 }
-
-// Storage key for Storybook MCP preference
-const STORYBOOK_MCP_PREF_KEY = 'story-ui-use-storybook-mcp';
 
 function loadStorybookMcpPref(): boolean {
   try {
@@ -485,6 +488,16 @@ function saveStorybookMcpPref(enabled: boolean): void {
     localStorage.setItem(STORYBOOK_MCP_PREF_KEY, JSON.stringify(enabled));
   } catch (e) {
     console.error('Failed to save Storybook MCP preference:', e);
+  }
+}
+
+async function testMCPConnection(): Promise<{ connected: boolean; error?: string }> {
+  try {
+    const response = await fetch(PROVIDERS_API, { method: 'GET' });
+    if (response.ok) return { connected: true };
+    return { connected: false, error: `Server returned ${response.status}` };
+  } catch (e) {
+    return { connected: false, error: 'Cannot connect to MCP server' };
   }
 }
 
@@ -546,12 +559,21 @@ function formatTime(timestamp: number): string {
 
 function getModelDisplayName(model: string): string {
   const displayNames: Record<string, string> = {
+    // Claude models
     'claude-opus-4-5-20251101': 'Claude Opus 4.5',
     'claude-sonnet-4-5-20250929': 'Claude Sonnet 4.5',
     'claude-haiku-4-5-20251001': 'Claude Haiku 4.5',
+    'claude-sonnet-4-20250514': 'Claude Sonnet 4',
+    // OpenAI models
+    'gpt-5.2': 'GPT-5.2',
+    'gpt-5.1': 'GPT-5.1',
     'gpt-4o': 'GPT-4o',
     'gpt-4o-mini': 'GPT-4o Mini',
     'o1': 'o1',
+    // Gemini models
+    'gemini-3-pro-preview': 'Gemini 3 Pro Preview',
+    'gemini-2.5-pro': 'Gemini 2.5 Pro',
+    'gemini-2.5-flash': 'Gemini 2.5 Flash',
     'gemini-2.0-flash': 'Gemini 2.0 Flash',
     'gemini-1.5-pro': 'Gemini 1.5 Pro',
   };
@@ -974,6 +996,22 @@ function StoryUIPanel({ mcpPort }: StoryUIPanelProps) {
     return () => clearInterval(intervalId);
   }, []);
 
+  // Detect Storybook MCP addon availability
+  useEffect(() => {
+    const checkStorybookMcp = async () => {
+      const available = await detectStorybookMcp();
+      dispatch({ type: 'SET_STORYBOOK_MCP_AVAILABLE', payload: available });
+
+      // Load saved preference if MCP is available
+      if (available) {
+        const savedPref = loadStorybookMcpPref();
+        dispatch({ type: 'SET_USE_STORYBOOK_MCP', payload: savedPref });
+      }
+    };
+
+    checkStorybookMcp();
+  }, []);
+
   // Detect Storybook MANAGER theme (not preview background)
   // This ensures Story UI follows Storybook's overall theme, not the story preview background toggle
   useEffect(() => {
@@ -1046,22 +1084,6 @@ function StoryUIPanel({ mcpPort }: StoryUIPanelProps) {
       mediaQuery.removeEventListener('change', detectManagerTheme);
       parentObserver?.disconnect();
     };
-  }, []);
-
-  // Detect Storybook MCP addon availability
-  useEffect(() => {
-    const checkStorybookMcp = async () => {
-      const available = await detectStorybookMcp();
-      dispatch({ type: 'SET_STORYBOOK_MCP_AVAILABLE', payload: available });
-      
-      // Load saved preference if MCP is available
-      if (available) {
-        const savedPref = loadStorybookMcpPref();
-        dispatch({ type: 'SET_USE_STORYBOOK_MCP', payload: savedPref });
-      }
-    };
-    
-    checkStorybookMcp();
   }, []);
 
   // Close context menu when clicking outside

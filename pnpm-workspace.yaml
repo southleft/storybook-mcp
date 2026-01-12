@@ -9,6 +9,6 @@ onlyBuiltDependencies:
   - s
   - u
 
-# Note: For local Story UI development, uncomment the override below:
-# overrides:
-#   '@tpitre/story-ui': link:../story-ui-repo
+# Note: For production deployment, comment out the override below
+overrides:
+  '@tpitre/story-ui': link:../story-ui-repo
