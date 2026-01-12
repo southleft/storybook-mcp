@@ -15,7 +15,7 @@ RUN npm install -g pnpm
 COPY package.json pnpm-lock.yaml ./
 
 # Install dependencies
-RUN pnpm install --frozen-lockfile
+RUN pnpm install
 
 # Copy the rest of the application
 COPY . .
@@ -28,7 +28,8 @@ ENV NODE_OPTIONS="--max-old-space-size=4096"
 
 # Railway dynamically assigns PORT, but we need to expose something
 # The actual port used will be set via PORT environment variable
-EXPOSE 6006
+# Port 4001 is used internally by Story UI backend (proxied via Vite)
+EXPOSE 6006 4001
 
 # Disable health check for now - let Railway handle it
 # HEALTHCHECK --interval=30s --timeout=10s --start-period=180s --retries=5 \
