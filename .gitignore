@@ -36,3 +36,6 @@ coverage/
 
 # Build artifacts
 *.tsbuildinfo
+
+src/stories/generated
+# Note: src/stories/StoryUI/ must NOT be ignored for production deployments

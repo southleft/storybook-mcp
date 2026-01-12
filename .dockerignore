@@ -1,0 +1,27 @@
+# Docker ignore file for Storybook MCP deployment
+
+# Dependencies (will be installed fresh)
+node_modules
+
+# Git
+.git
+.gitignore
+
+# Build outputs
+dist
+storybook-static
+
+# Development files
+.env.local
+.env.development
+*.log
+.DS_Store
+
+# IDE
+.idea
+.vscode
+
+# Playwright artifacts
+.playwright-mcp
+test-results
+playwright-report
