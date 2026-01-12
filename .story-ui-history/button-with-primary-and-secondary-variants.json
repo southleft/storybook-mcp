@@ -1,0 +1,21 @@
+{
+  "storyId": "button-with-primary-and-secondary-variants",
+  "title": "Button With Primary And Secondary Variants",
+  "versions": [
+    {
+      "id": "bd13424ca6eb5318",
+      "timestamp": 1767709777473,
+      "prompt": "Create a simple Button story with primary and secondary variants",
+      "code": "import React from 'react';\nimport type { Meta, StoryObj } from '@storybook/react';\nimport { Button } from '@/components/ui';\n\nconst meta: Meta<typeof Button> = {\n  title: 'Generated/Button with Primary and Secondary Variants',\n  id: 'button-with-primary-and-secondary-variants-4690c3ed',\n  component: Button,\n  parameters: { layout: 'centered' },\n  tags: ['autodocs'],\n  argTypes: {\n    variant: {\n      control: 'select',\n      options: ['default', 'destructive', 'outline', 'secondary', 'ghost', 'link'],\n    },\n    size: {\n      control: 'select',\n      options: ['default', 'sm', 'lg', 'icon'],\n    },\n  },\n};\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {\n  args: {\n    children: 'Button',\n  },\n};\n\nexport const Primary: Story = {\n  args: {\n    variant: 'default',\n    children: 'Primary Button',\n  },\n};\n\nexport const Secondary: Story = {\n  args: {\n    variant: 'secondary',\n    children: 'Secondary Button',\n  },\n};\n\nexport const Outline: Story = {\n  args: {\n    variant: 'outline',\n    children: 'Outline Button',\n  },\n};\n\nexport const Ghost: Story = {\n  args: {\n    variant: 'ghost',\n    children: 'Ghost Button',\n  },\n};\n\nexport const Small: Story = {\n  args: {\n    size: 'sm',\n    children: 'Small Button',\n  },\n};\n\nexport const Large: Story = {\n  args: {\n    size: 'lg',\n    children: 'Large Button',\n  },\n};\n\nexport const Disabled: Story = {\n  args: {\n    disabled: true,\n    children: 'Disabled Button',\n  },\n};",
+      "fileName": "button-with-primary-and-secondary-variants-4690c3ed.stories.tsx"
+    },
+    {
+      "id": "716e7ea1b4439664",
+      "timestamp": 1768133599473,
+      "prompt": "Create a simple Button story with primary and secondary variants",
+      "code": "import React from 'react';\nimport type { Meta, StoryObj } from '@storybook/react';\nimport { Button } from '@/components/ui/button';\n\nconst meta: Meta<typeof Button> = {\n  title: 'Generated/Button with Primary and Secondary Variants v2',\n  id: 'button-with-primary-and-secondary-variants-v2-61ad75e1',\n  component: Button,\n  parameters: { layout: 'centered' },\n  tags: ['autodocs'],\n  argTypes: {\n    variant: {\n      control: 'select',\n      options: ['default', 'destructive', 'outline', 'secondary', 'ghost', 'link'],\n    },\n    size: {\n      control: 'select',\n      options: ['default', 'sm', 'lg', 'icon'],\n    },\n  },\n};\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {\n  args: {\n    children: 'Button',\n  },\n};\n\nexport const Primary: Story = {\n  args: {\n    variant: 'default',\n    children: 'Primary Button',\n  },\n};\n\nexport const Secondary: Story = {\n  args: {\n    variant: 'secondary',\n    children: 'Secondary Button',\n  },\n};\n\nexport const Destructive: Story = {\n  args: {\n    variant: 'destructive',\n    children: 'Destructive Button',\n  },\n};\n\nexport const Outline: Story = {\n  args: {\n    variant: 'outline',\n    children: 'Outline Button',\n  },\n};\n\nexport const Ghost: Story = {\n  args: {\n    variant: 'ghost',\n    children: 'Ghost Button',\n  },\n};\n\nexport const Small: Story = {\n  args: {\n    size: 'sm',\n    children: 'Small Button',\n  },\n};\n\nexport const Large: Story = {\n  args: {\n    size: 'lg',\n    children: 'Large Button',\n  },\n};",
+      "fileName": "button-with-primary-and-secondary-variants-61ad75e1.stories.tsx"
+    }
+  ],
+  "currentVersionId": "716e7ea1b4439664"
+}

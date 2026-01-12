@@ -1,0 +1,14 @@
+{
+  "storyId": "contact-form-with-card-layout",
+  "title": "Contact Form With Card Layout",
+  "versions": [
+    {
+      "id": "fa7d5b965d8b0037",
+      "timestamp": 1767668928955,
+      "prompt": "Generate a ContactForm story. Use Card, CardHeader, CardTitle, CardContent, Input, Label, Button, Textarea. Create a contact form with Name, Email, Message fields.",
+      "code": "import React from 'react';\nimport type { Meta, StoryObj } from '@storybook/react';\nimport { Card, CardHeader, CardTitle, CardContent } from '@/components/ui';\n\nconst meta = {\n  title: 'Generated/Contact Form with Card Layout',\n  parameters: {\n    layout: 'centered',\n  },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {\n  render: () => (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Contact Us</CardTitle>\n      </CardHeader>\n      <CardContent className=\"space-y-4\">\n        <div className=\"space-y-2\">\n          <label htmlFor=\"name\" className=\"text-sm font-medium\">\n            Name\n          </label>\n          <input\n            id=\"name\"\n            type=\"text\"\n            placeholder=\"Enter your name\"\n            className=\"w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500\"\n          />\n        </div>\n        <div className=\"space-y-2\">\n          <label htmlFor=\"email\" className=\"text-sm font-medium\">\n            Email\n          </label>\n          <input\n            id=\"email\"\n            type=\"email\"\n            placeholder=\"Enter your email\"\n            className=\"w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500\"\n          />\n        </div>\n        <div className=\"space-y-2\">\n          <label htmlFor=\"message\" className=\"text-sm font-medium\">\n            Message\n          </label>\n          <textarea\n            id=\"message\"\n            placeholder=\"Enter your message\"\n            rows={4}\n            className=\"w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none\"\n          />\n        </div>\n        <button className=\"w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors\">\n          Send Message\n        </button>\n      </CardContent>\n    </Card>\n  )\n};",
+      "fileName": "contact-form-with-card-layout-32007c94.stories.tsx"
+    }
+  ],
+  "currentVersionId": "fa7d5b965d8b0037"
+}

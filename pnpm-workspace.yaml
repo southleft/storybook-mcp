@@ -1,1 +1,13 @@
 allowBuild: esbuild
+
+onlyBuiltDependencies:
+  - b
+  - d
+  - e
+  - i
+  - l
+  - s
+  - u
+
+overrides:
+  '@tpitre/story-ui': link:../story-ui-repo

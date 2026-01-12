@@ -1,0 +1,14 @@
+{
+  "storyId": "button-icon-sizes-small-medium-large",
+  "title": "Button Icon Sizes Small Medium Large",
+  "versions": [
+    {
+      "id": "7ed818b116ddbcfc",
+      "timestamp": 1767668542257,
+      "prompt": "Generate a Button stories file that demonstrates the icon-only sizes (icon, icon-sm, icon-lg). Use lucide-react icons like Plus, Settings, X. Show each icon size variant. The Button component has size prop with values: icon, icon-sm, icon-lg for square buttons. Import Button from @/components/ui/button.",
+      "code": "import React from 'react';\nimport type { Meta, StoryObj } from '@storybook/react';\nimport { Button } from '@/components/ui/button';\nimport { Plus, Settings, X } from 'lucide-react';\n\nconst meta = {\n  title: 'Generated/Button Icon Sizes - Small Medium Large',\n  component: Button,\n  parameters: {\n    layout: 'centered',\n  },\n} satisfies Meta<typeof Button>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const IconSmall: Story = {\n  args: {\n    size: 'icon-sm',\n    children: <Plus />,\n  },\n};\n\nexport const IconDefault: Story = {\n  args: {\n    size: 'icon',\n    children: <Settings />,\n  },\n};\n\nexport const IconLarge: Story = {\n  args: {\n    size: 'icon-lg',\n    children: <X />,\n  },\n};\n\nexport const AllSizes: Story = {\n  render: () => (\n    <div className=\"flex items-center gap-4\">\n      <Button size=\"icon-sm\">\n        <Plus />\n      </Button>\n      <Button size=\"icon\">\n        <Settings />\n      </Button>\n      <Button size=\"icon-lg\">\n        <X />\n      </Button>\n    </div>\n  ),\n};",
+      "fileName": "button-icon-sizes-small-medium-large-77dfbe67.stories.tsx"
+    }
+  ],
+  "currentVersionId": "7ed818b116ddbcfc"
+}

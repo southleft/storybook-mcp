@@ -1,0 +1,236 @@
+[
+  {
+    "title": "Button Icon Sizes - Small Medium Large",
+    "fileName": "button-icon-sizes-small-medium-large-77dfbe67.stories.tsx",
+    "storyId": "story-77dfbe67",
+    "hash": "77dfbe67",
+    "createdAt": "2026-01-06T03:02:22.256Z",
+    "updatedAt": "2026-01-06T03:02:22.256Z",
+    "prompt": "Generate a Button stories file that demonstrates the icon-only sizes (icon, icon-sm, icon-lg). Use lucide-react icons like Plus, Settings, X. Show each icon size variant. The Button component has size prop with values: icon, icon-sm, icon-lg for square buttons. Import Button from @/components/ui/button."
+  },
+  {
+    "title": "Contact Form with Card Layout",
+    "fileName": "contact-form-with-card-layout-32007c94.stories.tsx",
+    "storyId": "story-32007c94",
+    "hash": "32007c94",
+    "createdAt": "2026-01-06T03:08:48.955Z",
+    "updatedAt": "2026-01-06T03:08:48.955Z",
+    "prompt": "Generate a ContactForm story. Use Card, CardHeader, CardTitle, CardContent, Input, Label, Button, Textarea. Create a contact form with Name, Email, Message fields."
+  },
+  {
+    "title": "Card Component - Product Profile and Info Cards",
+    "fileName": "card-component-product-profile-and-info-cards-7cba65db.stories.tsx",
+    "storyId": "story-7cba65db",
+    "hash": "7cba65db",
+    "createdAt": "2026-01-06T13:28:10.559Z",
+    "updatedAt": "2026-01-06T13:28:10.559Z",
+    "prompt": "Create a Card component story showing three use cases: 1) A product card with image placeholder, title, price, and \"Add to Cart\" button, 2) A user profile card with avatar, name, role, and social links, 3) An info card with icon, title, and description text"
+  },
+  {
+    "title": "Button Component Variants and States",
+    "fileName": "button-component-variants-and-states-6b4282e2.stories.tsx",
+    "storyId": "story-6b4282e2",
+    "hash": "6b4282e2",
+    "createdAt": "2026-01-06T13:28:50.810Z",
+    "updatedAt": "2026-01-06T13:28:50.810Z",
+    "prompt": "Create a comprehensive Button component story demonstrating: 1) All 6 variants (default, destructive, outline, secondary, ghost, link) in a grid, 2) All 3 sizes (sm, default, lg) with each variant, 3) Disabled states for each variant, 4) Buttons with icons (leading and trailing), 5) Loading state with spinner, 6) Button as child pattern with anchor tag"
+  },
+  {
+    "title": "Flight Booking Form",
+    "fileName": "flight-booking-form-42bea5b7.stories.tsx",
+    "storyId": "story-42bea5b7",
+    "hash": "42bea5b7",
+    "createdAt": "2026-01-06T13:29:58.688Z",
+    "updatedAt": "2026-01-06T13:29:58.688Z",
+    "prompt": "Create a FlightBooking form story using shadcn/ui components. Include: 1) Default state with origin/destination inputs, date picker, passenger count select, and search button, 2) Form validation states showing errors for empty required fields, 3) Loading state with skeleton placeholders and disabled form during search, 4) Success confirmation card showing flight details, price, and \"Confirm Booking\" button. Use Card, Input, Label, Select, Calendar/DatePicker if available, Button, Alert, and Skeleton components."
+  },
+  {
+    "title": "Card Component - Three Variations",
+    "fileName": "card-component-three-variations-3195a50c.stories.tsx",
+    "storyId": "story-3195a50c",
+    "hash": "3195a50c",
+    "createdAt": "2026-01-06T14:14:08.251Z",
+    "updatedAt": "2026-01-06T14:14:08.251Z",
+    "prompt": "Create a Card component story showing three use cases: 1) A product card with image placeholder, title, price, and \"Add to Cart\" button, 2) A user profile card with avatar, name, role, and social links, 3) An info card with icon, title, and description text"
+  },
+  {
+    "title": "Button Component Variants and States v2",
+    "fileName": "button-component-variants-and-states-5416cf48.stories.tsx",
+    "storyId": "story-5416cf48",
+    "hash": "5416cf48",
+    "createdAt": "2026-01-06T14:14:54.543Z",
+    "updatedAt": "2026-01-06T14:14:54.543Z",
+    "prompt": "Create a comprehensive Button component story with: 1) All 6 variants (default, destructive, outline, secondary, ghost, link) in a row, 2) All 3 sizes (sm, default, lg) for each variant, 3) Disabled states, 4) Buttons with leading and trailing icons, 5) Loading state with spinner animation, 6) asChild pattern with anchor tags"
+  },
+  {
+    "title": "Flight Booking Form States",
+    "fileName": "flight-booking-form-states-b9d814a1.stories.tsx",
+    "storyId": "story-b9d814a1",
+    "hash": "b9d814a1",
+    "createdAt": "2026-01-06T14:15:56.620Z",
+    "updatedAt": "2026-01-06T14:15:56.620Z",
+    "prompt": "Create a FlightBooking form story with shadcn/ui components showing: 1) Default state - origin/destination inputs with MapPin icons, date picker using Popover and Calendar, passenger count Select, and Search button, 2) Validation state - Alert with error message, red borders on empty required fields with error text below each, 3) Loading state - Skeleton placeholders for form fields, disabled inputs, \"Searching...\" button with Loader2 spinner, 4) Success state - Card showing flight details (route, times, airline, price), Badge for \"Best Value\", and \"Confirm Booking\" button"
+  },
+  {
+    "title": "Simple Button Component",
+    "fileName": "simple-button-component-fd1f2964.stories.tsx",
+    "storyId": "story-fd1f2964",
+    "hash": "fd1f2964",
+    "createdAt": "2026-01-06T14:25:45.855Z",
+    "updatedAt": "2026-01-06T14:25:45.855Z",
+    "prompt": "Create a simple button component story"
+  },
+  {
+    "title": "Button with Primary and Secondary Variants",
+    "fileName": "button-with-primary-and-secondary-variants-4690c3ed.stories.tsx",
+    "storyId": "story-4690c3ed",
+    "hash": "4690c3ed",
+    "createdAt": "2026-01-06T14:29:37.472Z",
+    "updatedAt": "2026-01-06T14:29:37.472Z",
+    "prompt": "Create a simple Button story with primary and secondary variants"
+  },
+  {
+    "title": "Profile Card with Avatar and Action Button",
+    "fileName": "profile-card-with-avatar-and-action-button-0fd9309c.stories.tsx",
+    "storyId": "story-0fd9309c",
+    "hash": "0fd9309c",
+    "createdAt": "2026-01-06T14:31:27.499Z",
+    "updatedAt": "2026-01-06T14:31:27.499Z",
+    "prompt": "Create a Card story showing a profile card with an avatar and action button"
+  },
+  {
+    "title": "User Profile Card with Action Button",
+    "fileName": "user-profile-card-with-action-button-fb379d60.stories.tsx",
+    "storyId": "story-fb379d60",
+    "hash": "fb379d60",
+    "createdAt": "2026-01-06T14:34:09.034Z",
+    "updatedAt": "2026-01-06T14:34:09.034Z",
+    "prompt": "Create a Card story showing a user profile with avatar, name, and an action button"
+  },
+  {
+    "title": "Alert Story",
+    "fileName": "alert-story-5476f0eb.stories.tsx",
+    "storyId": "story-5476f0eb",
+    "hash": "5476f0eb",
+    "createdAt": "2026-01-06T14:37:16.976Z",
+    "updatedAt": "2026-01-06T14:37:16.976Z",
+    "prompt": "Create a simple Alert story"
+  },
+  {
+    "title": "Simple Alert Story",
+    "fileName": "simple-alert-story-ea6e9d8d.stories.tsx",
+    "storyId": "story-ea6e9d8d",
+    "hash": "ea6e9d8d",
+    "createdAt": "2026-01-06T14:40:45.200Z",
+    "updatedAt": "2026-01-06T14:40:45.200Z",
+    "prompt": "Create a simple Alert story"
+  },
+  {
+    "title": "Button Story",
+    "fileName": "button-story-9e03d267.stories.tsx",
+    "storyId": "story-9e03d267",
+    "hash": "9e03d267",
+    "createdAt": "2026-01-06T14:43:26.783Z",
+    "updatedAt": "2026-01-06T14:43:26.783Z",
+    "prompt": "Create a simple Button story"
+  },
+  {
+    "title": "Card Story",
+    "fileName": "card-story-d122f551.stories.tsx",
+    "storyId": "story-d122f551",
+    "hash": "d122f551",
+    "createdAt": "2026-01-06T14:44:49.718Z",
+    "updatedAt": "2026-01-06T14:44:49.718Z",
+    "prompt": "Create a Card story"
+  },
+  {
+    "title": "Button Story v2",
+    "fileName": "button-story-b948ba24.stories.tsx",
+    "storyId": "story-b948ba24",
+    "hash": "b948ba24",
+    "createdAt": "2026-01-06T14:48:36.177Z",
+    "updatedAt": "2026-01-06T14:48:36.177Z",
+    "prompt": "Create a Button story"
+  },
+  {
+    "title": "Button Story v3",
+    "fileName": "button-story-4cb47872.stories.tsx",
+    "storyId": "story-4cb47872",
+    "hash": "4cb47872",
+    "createdAt": "2026-01-06T14:52:50.928Z",
+    "updatedAt": "2026-01-06T14:52:50.928Z",
+    "prompt": "Create a Button story"
+  },
+  {
+    "title": "Simple Button Story",
+    "fileName": "simple-button-story-66f82925.stories.tsx",
+    "storyId": "story-66f82925",
+    "hash": "66f82925",
+    "createdAt": "2026-01-06T14:54:51.580Z",
+    "updatedAt": "2026-01-06T14:54:51.580Z",
+    "prompt": "Create a simple Button story"
+  },
+  {
+    "title": "Alert Story v2",
+    "fileName": "alert-story-e856bc19.stories.tsx",
+    "storyId": "story-e856bc19",
+    "hash": "e856bc19",
+    "createdAt": "2026-01-06T14:56:43.006Z",
+    "updatedAt": "2026-01-06T14:56:43.006Z",
+    "prompt": "Create a simple Alert story"
+  },
+  {
+    "title": "Card with Header Content Footer",
+    "fileName": "card-with-header-content-footer-14c068b5.stories.tsx",
+    "storyId": "story-14c068b5",
+    "hash": "14c068b5",
+    "createdAt": "2026-01-06T15:04:54.145Z",
+    "updatedAt": "2026-01-06T15:04:54.145Z",
+    "prompt": "Create a Card component story with header, content, and footer"
+  },
+  {
+    "title": "Dialog with Trigger and Content",
+    "fileName": "dialog-with-trigger-and-content-1f8202b9.stories.tsx",
+    "storyId": "story-1f8202b9",
+    "hash": "1f8202b9",
+    "createdAt": "2026-01-06T15:20:28.029Z",
+    "updatedAt": "2026-01-06T15:20:28.029Z",
+    "prompt": "Create a Dialog component story with trigger, title, description, and close button"
+  },
+  {
+    "title": "Notification Center with Alerts and Actions",
+    "fileName": "notification-center-with-alerts-and-actions-c804a6cb.stories.tsx",
+    "storyId": "story-c804a6cb",
+    "hash": "c804a6cb",
+    "createdAt": "2026-01-06T16:01:15.188Z",
+    "updatedAt": "2026-01-06T16:01:15.188Z",
+    "prompt": "Create a Notification Center component story using Button (variants: default, destructive, outline, secondary, ghost, link; sizes: sm, default, lg), Badge (variants: default, secondary, destructive, outline), and Alert (variants: default, destructive). Show: 1) A notification list with different Alert types - info with Terminal icon, error with AlertCircle icon, each with AlertTitle and AlertDescription, 2) Action buttons using different Button variants - \"Mark Read\" as ghost/sm, \"Delete\" as destructive/sm, \"View All\" as outline, 3) Badge counts showing unread notifications using secondary variant, 4) An empty state with muted text and a default Button to enable notifications"
+  },
+  {
+    "title": "User Settings Dashboard with Tabs",
+    "fileName": "user-settings-dashboard-with-tabs-34847e1c.stories.tsx",
+    "storyId": "story-34847e1c",
+    "hash": "34847e1c",
+    "createdAt": "2026-01-06T16:01:58.347Z",
+    "updatedAt": "2026-01-06T16:01:58.347Z",
+    "prompt": "Create a User Settings Dashboard story using Tabs (with TabsList, TabsTrigger, TabsContent), Card (with CardHeader, CardTitle, CardDescription, CardContent, CardFooter), and Select (with SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectLabel, SelectItem). Build: 1) A Tabs component with 3 tabs - \"Profile\", \"Preferences\", \"Security\" using grid w-full grid-cols-3 on TabsList, 2) Profile tab: Card with form containing Input fields for name and email, Button variant=\"outline\" for Cancel and default Button for Save, 3) Preferences tab: Card with Select for timezone (grouped by North America and Europe regions with SelectGroup and SelectLabel) and Select for language, 4) Security tab: Card with password change form (current password, new password, confirm password inputs) and a destructive Button for \"Delete Account\""
+  },
+  {
+    "title": "Hotel Booking Form States",
+    "fileName": "hotel-booking-form-states-c1d9debd.stories.tsx",
+    "storyId": "story-c1d9debd",
+    "hash": "c1d9debd",
+    "createdAt": "2026-01-06T18:59:40.573Z",
+    "updatedAt": "2026-01-06T18:59:40.573Z",
+    "prompt": "Create a comprehensive Hotel Booking form story using the established patterns from our design system. Include these states:\n\n1) Default state: Card with CardHeader (title \"Book Your Stay\", description), CardContent containing:\n   - Input fields for check-in location with Label\n   - Popover with Calendar for check-in date (disabled past dates pattern from our stories)\n   - Popover with Calendar for check-out date\n   - Select with SelectTrigger, SelectValue, SelectContent, SelectItem for number of guests (1-6)\n   - Select for room type (Standard, Deluxe, Suite, Penthouse)\n   - Button variant=\"default\" full width for \"Search Rooms\"\n\n2) Validation state: Same form but with Alert variant=\"destructive\" showing validation errors, red borders on invalid fields\n\n3) Loading state: Skeleton placeholders matching the Card skeleton pattern, Button disabled with Loader2 spinner\n\n4) Success state: Card showing hotel result with Badge for \"Best Deal\", room details, price, and Button for \"Book Now\"\n\nUse the exact component composition patterns from our Storybook stories."
+  },
+  {
+    "title": "Button with Primary and Secondary Variants v2",
+    "fileName": "button-with-primary-and-secondary-variants-61ad75e1.stories.tsx",
+    "storyId": "story-61ad75e1",
+    "hash": "61ad75e1",
+    "createdAt": "2026-01-11T12:13:19.472Z",
+    "updatedAt": "2026-01-11T12:13:19.472Z",
+    "prompt": "Create a simple Button story with primary and secondary variants"
+  }
+]

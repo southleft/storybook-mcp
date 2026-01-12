@@ -1,5 +1,4 @@
 # Railway deployment configuration for Storybook MCP
-# This configuration runs Storybook dev server to expose the MCP endpoint at /mcp
 
 [build]
 builder = "dockerfile"
@@ -8,6 +7,6 @@ dockerfilePath = "Dockerfile"
 [deploy]
 startCommand = "./start-storybook-mcp.sh"
 healthcheckPath = "/"
-healthcheckTimeout = 120
+healthcheckTimeout = 300
 restartPolicyType = "on_failure"
 restartPolicyMaxRetries = 3

@@ -1,0 +1,14 @@
+{
+  "storyId": "simple-alert-story",
+  "title": "Simple Alert Story",
+  "versions": [
+    {
+      "id": "4a66f7db408e6eb5",
+      "timestamp": 1767710445201,
+      "prompt": "Create a simple Alert story",
+      "code": "import React from 'react';\nimport type { Meta, StoryObj } from '@storybook/react';\nimport { Alert, AlertTitle, AlertDescription } from '@/components/ui';\nimport { AlertTriangle, CheckCircle, Info, XCircle } from 'lucide-react';\n\nconst meta: Meta<typeof Alert> = {\n  title: 'Generated/Simple Alert Story',\n  id: 'simple-alert-story-ea6e9d8d',\n  component: Alert,\n  parameters: { layout: 'centered' },\n  tags: ['autodocs'],\n  argTypes: {\n    variant: {\n      control: 'select',\n      options: ['default', 'destructive'],\n    },\n  },\n};\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {\n  render: (args) => (\n    <div style={{ padding: '24px', width: '400px' }}>\n      <Alert {...args}>\n        <Info className=\"h-4 w-4\" />\n        <AlertTitle>Heads up!</AlertTitle>\n        <AlertDescription>\n          You can add components and dependencies to your app using the cli.\n        </AlertDescription>\n      </Alert>\n    </div>\n  ),\n};\n\nexport const Destructive: Story = {\n  render: () => (\n    <div style={{ padding: '24px', width: '400px' }}>\n      <Alert variant=\"destructive\">\n        <XCircle className=\"h-4 w-4\" />\n        <AlertTitle>Error</AlertTitle>\n        <AlertDescription>\n          Your session has expired. Please log in again.\n        </AlertDescription>\n      </Alert>\n    </div>\n  ),\n};\n\nexport const Success: Story = {\n  render: () => (\n    <div style={{ padding: '24px', width: '400px' }}>\n      <Alert>\n        <CheckCircle className=\"h-4 w-4\" />\n        <AlertTitle>Success</AlertTitle>\n        <AlertDescription>\n          Your changes have been saved successfully.\n        </AlertDescription>\n      </Alert>\n    </div>\n  ),\n};\n\nexport const Warning: Story = {\n  render: () => (\n    <div style={{ padding: '24px', width: '400px' }}>\n      <Alert>\n        <AlertTriangle className=\"h-4 w-4\" />\n        <AlertTitle>Warning</AlertTitle>\n        <AlertDescription>\n          This action cannot be undone. This will permanently delete your account and remove your data from our servers.\n        </AlertDescription>\n      </Alert>\n    </div>\n  ),\n};",
+      "fileName": "simple-alert-story-ea6e9d8d.stories.tsx"
+    }
+  ],
+  "currentVersionId": "4a66f7db408e6eb5"
+}
