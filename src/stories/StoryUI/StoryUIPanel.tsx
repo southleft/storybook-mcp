@@ -158,6 +158,8 @@ interface PanelState {
   error: string | null;
   considerations: string;
   isDarkMode: boolean;
+  storybookMcpAvailable: boolean;
+  useStorybookMcp: boolean;
 }
 
 type PanelAction =
@@ -188,6 +190,8 @@ type PanelAction =
   | { type: 'SET_ERROR'; payload: string | null }
   | { type: 'SET_CONSIDERATIONS'; payload: string }
   | { type: 'SET_DARK_MODE'; payload: boolean }
+  | { type: 'SET_STORYBOOK_MCP_AVAILABLE'; payload: boolean }
+  | { type: 'SET_USE_STORYBOOK_MCP'; payload: boolean }
   | { type: 'NEW_CHAT' };
 
 const initialState: PanelState = {
@@ -212,6 +216,8 @@ const initialState: PanelState = {
   error: null,
   considerations: '',
   isDarkMode: false,
+  storybookMcpAvailable: false,
+  useStorybookMcp: true, // Default to enabled when available
 };
 
 function panelReducer(state: PanelState, action: PanelAction): PanelState {
@@ -280,6 +286,10 @@ function panelReducer(state: PanelState, action: PanelAction): PanelState {
       return { ...state, considerations: action.payload };
     case 'SET_DARK_MODE':
       return { ...state, isDarkMode: action.payload };
+    case 'SET_STORYBOOK_MCP_AVAILABLE':
+      return { ...state, storybookMcpAvailable: action.payload };
+    case 'SET_USE_STORYBOOK_MCP':
+      return { ...state, useStorybookMcp: action.payload };
     case 'NEW_CHAT':
       return { ...state, conversation: [], activeChatId: null, activeTitle: '' };
     default:
@@ -410,6 +420,71 @@ async function testMCPConnection(): Promise<{ connected: boolean; error?: string
     return { connected: false, error: `Server returned ${response.status}` };
   } catch (e) {
     return { connected: false, error: 'Cannot connect to MCP server' };
+  }
+}
+
+/**
+ * Detect if Storybook MCP addon is available.
+ * Checks for the MCP endpoint that @storybook/addon-mcp exposes.
+ */
+async function detectStorybookMcp(): Promise<boolean> {
+  try {
+    // Try to detect Storybook MCP on the same origin (works when running in Storybook)
+    const storybookOrigin = typeof window !== 'undefined' ? window.location.origin : '';
+    const mcpEndpoint = `${storybookOrigin}/mcp`;
+    
+    const response = await fetch(mcpEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', method: 'tools/list', id: 1 }),
+    });
+    
+    if (response.ok) {
+      const text = await response.text();
+      // MCP endpoint returns SSE format: "event: message\ndata: {...}"
+      // Parse the data line to get JSON
+      const lines = text.split('\n');
+      for (const line of lines) {
+        if (line.startsWith('data: ')) {
+          try {
+            const data = JSON.parse(line.slice(6));
+            // Check if it's a valid MCP response with tools
+            if (data.result?.tools && Array.isArray(data.result.tools)) {
+              console.log('[Story UI] Storybook MCP detected with', data.result.tools.length, 'tools');
+              return true;
+            }
+          } catch {
+            // JSON parse failed, continue
+          }
+        }
+      }
+    }
+    return false;
+  } catch (e) {
+    // MCP not available or error
+    console.log('[Story UI] Storybook MCP detection failed:', e);
+    return false;
+  }
+}
+
+// Storage key for Storybook MCP preference
+const STORYBOOK_MCP_PREF_KEY = 'story-ui-use-storybook-mcp';
+
+function loadStorybookMcpPref(): boolean {
+  try {
+    const stored = localStorage.getItem(STORYBOOK_MCP_PREF_KEY);
+    if (stored !== null) return JSON.parse(stored);
+  } catch (e) {
+    console.error('Failed to load Storybook MCP preference:', e);
+  }
+  return true; // Default to enabled
+}
+
+function saveStorybookMcpPref(enabled: boolean): void {
+  try {
+    localStorage.setItem(STORYBOOK_MCP_PREF_KEY, JSON.stringify(enabled));
+  } catch (e) {
+    console.error('Failed to save Storybook MCP preference:', e);
   }
 }
 
@@ -795,7 +870,25 @@ function StoryUIPanel({ mcpPort }: StoryUIPanelProps) {
   const [orphanCount, setOrphanCount] = useState<number>(0);
   const [isDeletingOrphans, setIsDeletingOrphans] = useState<boolean>(false);
   const chatEndRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  // Auto-resize textarea based on content
+  const adjustTextareaHeight = useCallback(() => {
+    const textarea = inputRef.current;
+    if (textarea) {
+      // Reset height to auto to get the correct scrollHeight
+      textarea.style.height = 'auto';
+      // Set height to scrollHeight, capped at max-height (200px)
+      const maxHeight = 200;
+      const newHeight = Math.min(textarea.scrollHeight, maxHeight);
+      textarea.style.height = `${newHeight}px`;
+    }
+  }, []);
+
+  // Adjust height when input changes
+  useEffect(() => {
+    adjustTextareaHeight();
+  }, [state.input, adjustTextareaHeight]);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const hasShownRefreshHint = useRef(false);
@@ -953,6 +1046,22 @@ function StoryUIPanel({ mcpPort }: StoryUIPanelProps) {
       mediaQuery.removeEventListener('change', detectManagerTheme);
       parentObserver?.disconnect();
     };
+  }, []);
+
+  // Detect Storybook MCP addon availability
+  useEffect(() => {
+    const checkStorybookMcp = async () => {
+      const available = await detectStorybookMcp();
+      dispatch({ type: 'SET_STORYBOOK_MCP_AVAILABLE', payload: available });
+      
+      // Load saved preference if MCP is available
+      if (available) {
+        const savedPref = loadStorybookMcpPref();
+        dispatch({ type: 'SET_USE_STORYBOOK_MCP', payload: savedPref });
+      }
+    };
+    
+    checkStorybookMcp();
   }, []);
 
   // Close context menu when clicking outside
@@ -1418,6 +1527,7 @@ function StoryUIPanel({ mcpPort }: StoryUIPanelProps) {
           provider: state.selectedProvider || undefined,
           model: state.selectedModel || undefined,
           considerations: state.considerations || undefined,
+          useStorybookMcp: state.storybookMcpAvailable && state.useStorybookMcp,
         };
         console.log('[StoryUI DEBUG] Request body being sent:', {
           fileName: requestBody.fileName,
@@ -1501,6 +1611,7 @@ function StoryUIPanel({ mcpPort }: StoryUIPanelProps) {
               provider: state.selectedProvider || undefined,
               model: state.selectedModel || undefined,
               considerations: state.considerations || undefined,
+              useStorybookMcp: state.storybookMcpAvailable && state.useStorybookMcp,
             }),
           });
           const data = await res.json();
@@ -1890,6 +2001,27 @@ function StoryUIPanel({ mcpPort }: StoryUIPanelProps) {
                 </div>
               </>
             )}
+            {/* Storybook MCP Toggle - only shown when MCP addon is detected */}
+            {state.storybookMcpAvailable && (
+              <div className="sui-mcp-toggle" title="Use Storybook MCP context for enhanced component generation">
+                <label className="sui-toggle-label">
+                  <span className="sui-toggle-text">MCP Context</span>
+                  <div className="sui-toggle-switch">
+                    <input
+                      type="checkbox"
+                      checked={state.useStorybookMcp}
+                      onChange={e => {
+                        const enabled = e.target.checked;
+                        dispatch({ type: 'SET_USE_STORYBOOK_MCP', payload: enabled });
+                        saveStorybookMcpPref(enabled);
+                      }}
+                      aria-label="Use Storybook MCP context"
+                    />
+                    <span className="sui-toggle-slider" />
+                  </div>
+                </label>
+              </div>
+            )}
           </div>
         </header>
 
@@ -1971,12 +2103,21 @@ function StoryUIPanel({ mcpPort }: StoryUIPanelProps) {
               <button type="button" className="sui-input-form-upload" onClick={() => fileInputRef.current?.click()} disabled={state.loading || state.attachedImages.length >= MAX_IMAGES} aria-label="Attach images">
                 {Icons.image}
               </button>
-              <input
+              <textarea
                 ref={inputRef}
-                type="text"
+                rows={1}
                 className="sui-input-form-field"
                 value={state.input}
                 onChange={e => dispatch({ type: 'SET_INPUT', payload: e.target.value })}
+                onKeyDown={e => {
+                  // Submit on Enter, newline on Shift+Enter
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    if (!state.loading && (state.input.trim() || state.attachedImages.length > 0)) {
+                      handleSend(e as unknown as React.FormEvent);
+                    }
+                  }
+                }}
                 onPaste={handlePaste}
                 placeholder={state.attachedImages.length > 0 ? 'Describe what to create from these images...' : 'Describe a UI component...'}
               />
