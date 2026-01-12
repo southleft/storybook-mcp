@@ -37,5 +37,5 @@ coverage/
 # Build artifacts
 *.tsbuildinfo
 
-src/stories/generated
-# Note: src/stories/StoryUI/ must NOT be ignored for production deployments
+# Note: src/stories/generated/ is NOT ignored so sample stories can be deployed to production
+# Dynamic story generation in production has limitations - see CLAUDE.md
